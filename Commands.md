@@ -43,9 +43,10 @@ $ curl -v http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9
 * Closing connection 0
 
 ```
-Each one of them can be used to create/modify API features using HTTP methods: PUT (create), POST (replace), GET (read), DELETE (remove).
+Each one of the endpoints can be used to access/create/modify API features using HTTP methods: PUT (create), POST (replace), GET (read), DELETE (remove) in a classic REST-style way.
 
 ### /api
+GET: Used to access the API.
 
 ### /spec
 
