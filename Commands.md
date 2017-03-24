@@ -24,6 +24,23 @@ APIs created by the user can be accessed by:
 curl http://basil.kmi.open.ac.uk/basil/users/<username>/apis
 ```
 ## CREATE API ##
+Prepare a API specification as SPARQL query, as follows:
+```
+$ echo "PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+> PREFIX dct: <http://purl.org/dc/terms/>
+> 
+> select distinct ?Concept ?Type where {
+> {?_entity_iri dct:subject* ?Concept . bind ("C" as ?Type) }
+> UNION 
+> {?_entity_iri rdf:type* ?Concept . bind ("T" as ?Type) }
+> }">query.sparql
+```
+This query is supposed to be executed towards the DBPedia SPARQL endpoint.
+Create and API in the following way:
+```
+curl -v -X PUT "http://basil.kmi.open.ac.uk/basil?endpoint=http://dbpedia.org/sparql" -T query.sparql -u penelope:mypassword 
+```
 
 ## API: Use and management ##
 All endpoints are listed in a set of X-Basil-* headers, listed on top of any response.
