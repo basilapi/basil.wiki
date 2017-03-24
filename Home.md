@@ -89,16 +89,22 @@ The query parameter endpoint defines the SPARQL endpoint and the request body co
 
  - /basil/x68shwt3Qw → base resource, redirects to /spec
  - /basil/x68shwt3Qw/api → to retrieve the data
- - /basil/x68shwt3Qw/spec → to get and update the stored query /basil/x68shwt3Qw/explain → to inspect the query after variables substitution /basil/x68shwt3Qw/view → to manage views
+ - /basil/x68shwt3Qw/spec → to get and update the stored query
+ - /basil/x68shwt3Qw/explain → to inspect the query after variables substitution
+ - /basil/x68shwt3Qw/view → to manage views
  - /basil/x68shwt3Qw/api-docs → to access the Swagger description
 
 BASIL makes available the Swagger documentation of the API as subresource of the API specification.
 A Web API can be consumed through a HTTP GET in different ways, for example:
-```
-/basil/x68shwt3Qw/api?qid=q18 # with content negotiation
-/basil/x68shwt3Qw/api.json?qid=q18 # or .xml, .rdf, .jsonld, .csv, .nt, .ttl, . . . 
-/basil/x68shwt3Qw/api.html-list?qid=q18 # preprocess the output using the html-list view script (see [Views](Views))
-```
+
+ - /basil/x68shwt3Qw/api?qid=q18 # with content negotiation
+ - /basil/x68shwt3Qw/api.json?qid=q18 # or .xml, .rdf, .jsonld, .csv, .nt, .ttl, . . . 
+ - /basil/x68shwt3Qw/api.html-list?qid=q18 # preprocess the output using the html-list view script (see [Views](Views))
+
+When the BASIL API receives a tailored API invocation, the value of the parameter **qid** substitutes the variable **?_qid** in the query that will be executed. Then, the result of the query is returned to the data consumer, according to a data format specified through content negotiation.
+
+The supported response formats are plain XML, JSON and CSV without namespaces, for data consumers that are not familiar with Linked Data, and Semantic Web Standards (such as, RDF+XML, N3 and Turtle). Moreover, users can customize the output with user-defined [Views](views) using template or scripting languages (Mustache and JavaScript, in the reference implementation).
+
 
 
 ## Public endpoint
