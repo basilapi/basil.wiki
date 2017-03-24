@@ -1,0 +1,44 @@
+BASIL follows the REST approach.
+Here is an description of the commands you can perform (examples are taken from http://basil.kmi.open.ac.uk).
+
+## LIST ## 
+```
+curl http://basil.kmi.open.ac.uk/basil
+```
+Output:
+```
+[{"id":"1ievifouaafs6","modified":1480611898000,"name":"List of publications by the CORE team from ORO","createdBy":"mcancellieri","location":"http://basil.kmi.open.ac.uk/basil/1ievifouaafs6"},{"id":"sksbahd9ynoh","modified":1480607179000,"name":"List of publications by Enrico and Matteo from ORO","createdBy":"enridaga","location":"http://basil.kmi.open.ac.uk/basil/sksbahd9ynoh"}, ...]
+```
+
+## CREATE USER ##
+## CREATE API ##
+## LOOKUP API SPECIFICATION ##
+All endpoints are listed in a set of X-Basil-* headers, accessible from the root of the api:
+```
+$ curl -v http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9
+*   Trying 137.108.64.64...
+* TCP_NODELAY set
+* Connected to basil.kmi.open.ac.uk (137.108.64.64) port 80 (#0)
+> GET /basil/qhq3k9v61eu9 HTTP/1.1
+> Host: basil.kmi.open.ac.uk
+> User-Agent: curl/7.52.1
+> Accept: */*
+> 
+< HTTP/1.1 303 See Other
+< Date: Fri, 24 Mar 2017 10:22:11 GMT
+< Server: Jetty(9.3.z-SNAPSHOT)
+< X-Basil-Api: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/api
+< X-Basil-Spec: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/spec
+< X-Basil-View: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/view
+< X-Basil-Docs: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/docs
+< X-Basil-Swagger: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/api-docs
+< X-Basil-Creator: enridaga
+< Location: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/spec
+< Content-Length: 0
+< Content-Type: text/plain
+< Connection: close
+< 
+* Curl_http_done: called premature == 0
+* Closing connection 0
+
+```
