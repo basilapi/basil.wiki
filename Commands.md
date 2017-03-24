@@ -12,8 +12,9 @@ Output:
 
 ## CREATE USER ##
 ## CREATE API ##
-## LOOKUP API ENDPOINTs ##
-All endpoints are listed in a set of X-Basil-* headers, accessible from the root of the api:
+## API: Use and management ##
+All endpoints are listed in a set of X-Basil-* headers, listed on top of any response.
+The root of the api endpoint is by default redirected to the **/spec** endpoint:
 ```
 $ curl -v http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9
 *   Trying 137.108.64.64...
@@ -43,3 +44,13 @@ $ curl -v http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9
 
 ```
 Each one of them can be used to create/modify API features using HTTP methods: PUT (create), POST (replace), GET (read), DELETE (remove).
+
+### /api
+
+### /spec
+
+### /view
+
+### /docs
+
+### /api-docs
