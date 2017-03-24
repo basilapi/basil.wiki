@@ -11,7 +11,20 @@ Output:
 ```
 
 ## CREATE USER ##
+Prepare a user specification as json file, as follows
+```
+{"username":"penelope","password":"mypassword","password2":"mypassword","email":"example@example.org"}
+``` 
+and call make the call to the related endpoint:
+```
+curl -v -X POST http://basil.kmi.open.ac.uk/basil/users -d @user.json --header "Content-Type: application/json" 
+```
+APIs created by the user can be accessed by:
+```
+curl http://basil.kmi.open.ac.uk/basil/users/<username>/apis
+```
 ## CREATE API ##
+
 ## API: Use and management ##
 All endpoints are listed in a set of X-Basil-* headers, listed on top of any response.
 The root of the api endpoint is by default redirected to the **/spec** endpoint:
