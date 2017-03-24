@@ -1,4 +1,4 @@
 
  - [Start here](Introduction)
- - [Example scenario](Scenario)
+ - [Scenario](Example scenario)
  - [Commands](Commands)
