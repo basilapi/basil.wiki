@@ -1,5 +1,5 @@
 - [Introduction](Introduction)
-- [Example_scenario](Example_Scenario)
+- [Example scenario](Example Scenario)
 - [Commands](Commands)
 - [Views](Views)
 
