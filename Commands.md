@@ -12,7 +12,7 @@ Output:
 
 ## CREATE USER ##
 ## CREATE API ##
-## LOOKUP API SPECIFICATION ##
+## LOOKUP API ENDPOINTs ##
 All endpoints are listed in a set of X-Basil-* headers, accessible from the root of the api:
 ```
 $ curl -v http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9
@@ -42,3 +42,4 @@ $ curl -v http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9
 * Closing connection 0
 
 ```
+Each one of them can be used to create/modify API features using HTTP methods: PUT (create), POST (replace), GET (read), DELETE (remove).
