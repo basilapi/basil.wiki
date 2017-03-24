@@ -1,1 +1,5 @@
-Welcome to the basil wiki!
+- [Introduction](Introduction)
+- [Example scenario](Example scenario)
+- [Commands](Commands)
+- [Views](Views)
+
