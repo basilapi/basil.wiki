@@ -100,12 +100,25 @@ $ curl  http://localhost:8080/basil/s50nwb9679dd/api.json?entity="http://dbpedia
 $ curl  http://localhost:8080/basil/s50nwb9679dd/api.xml?entity="http://dbpedia.org/resource/Rome"
 $ curl  http://localhost:8080/basil/s50nwb9679dd/api.csv?entity="http://dbpedia.org/resource/Rome"
 ```
+It is also possible to DELETE an API (and all its subresources):
+```
+$ curl -v -u penelope:mypassword -X DELETE "http://localhost:8080/basil/s50nwb9679dd"
+```
 
 ### /spec
-TODO
+View with GET:
+```
+$ curl "http://localhost:8080/basil/s50nwb9679dd/spec"
+```
+Modify with PUT:
+```
+$ curl -v -u penelope:mypassword -X PUT "http://localhost:8080/basil/s50nwb9679dd/spec" -H "X-Basil-Endpoint: http://dbpedia.org/sparql" -T query.sparql
+```
 ### /view
+See and manage [Views](Views).
 TODO
 ### /docs
+See and manage basic documentation.
 TODO
 ### /api-docs
 Access to the Swagger API specification
