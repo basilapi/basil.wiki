@@ -17,11 +17,11 @@ Prepare a user specification as json file, as follows
 ``` 
 and call make the call to the related endpoint:
 ```
-curl -v -X POST http://basil.kmi.open.ac.uk/basil/users -d @user.json --header "Content-Type: application/json" 
+curl -v -X POST http://localhost:8080/basil/users -d @user.json --header "Content-Type: application/json" 
 ```
 APIs created by the user can be accessed by:
 ```
-curl http://basil.kmi.open.ac.uk/basil/users/<username>/apis
+curl http://localhost:8080/basil/users/<username>/apis
 ```
 ## CREATE API ##
 Prepare a API specification as SPARQL query, as follows:
@@ -39,49 +39,76 @@ $ echo "PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 This query is supposed to be executed towards the DBPedia SPARQL endpoint.
 Create and API in the following way:
 ```
-curl -v -X PUT "http://basil.kmi.open.ac.uk/basil?endpoint=http://dbpedia.org/sparql" -T query.sparql -u penelope:mypassword 
+$ curl -u penelope:mypassword -X PUT "http://localhost:8080/basil" -H "X-Basil-Endpoint: http://dbpedia.org/sparql" -T query.sparql 
 ```
-
+Reply should be an HTTP 201 response with the following content:
+```
+{"message":"Created","location":"http://localhost:8080/basil/s50nwb9679dd"}
+```
 ## API: Use and management ##
 All endpoints are listed in a set of X-Basil-* headers, listed on top of any response.
 The root of the api endpoint is by default redirected to the **/spec** endpoint:
 ```
-$ curl -v http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9
-*   Trying 137.108.64.64...
+$ curl -v http://localhost:8080/basil/s50nwb9679dd
+*   Trying ::1...
 * TCP_NODELAY set
-* Connected to basil.kmi.open.ac.uk (137.108.64.64) port 80 (#0)
-> GET /basil/qhq3k9v61eu9 HTTP/1.1
-> Host: basil.kmi.open.ac.uk
+* Connected to localhost (::1) port 8080 (#0)
+> GET /basil/s50nwb9679dd HTTP/1.1
+> Host: localhost:8080
 > User-Agent: curl/7.52.1
 > Accept: */*
 > 
 < HTTP/1.1 303 See Other
-< Date: Fri, 24 Mar 2017 10:22:11 GMT
-< Server: Jetty(9.3.z-SNAPSHOT)
-< X-Basil-Api: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/api
-< X-Basil-Spec: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/spec
-< X-Basil-View: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/view
-< X-Basil-Docs: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/docs
-< X-Basil-Swagger: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/api-docs
-< X-Basil-Creator: enridaga
-< Location: http://basil.kmi.open.ac.uk/basil/qhq3k9v61eu9/spec
+< Date: Fri, 24 Mar 2017 17:48:11 GMT
+< X-Basil-Api: http://localhost:8080/basil/s50nwb9679dd/api
+< X-Basil-Spec: http://localhost:8080/basil/s50nwb9679dd/spec
+< X-Basil-Direct: http://localhost:8080/basil/s50nwb9679dd/direct
+< X-Basil-View: http://localhost:8080/basil/s50nwb9679dd/view
+< X-Basil-Docs: http://localhost:8080/basil/s50nwb9679dd/docs
+< X-Basil-Swagger: http://localhost:8080/basil/s50nwb9679dd/api-docs
+< Location: http://localhost:8080/basil/s50nwb9679dd/spec
 < Content-Length: 0
-< Content-Type: text/plain
-< Connection: close
+< Server: Jetty(9.3.z-SNAPSHOT)
 < 
 * Curl_http_done: called premature == 0
-* Closing connection 0
-
+* Connection #0 to host localhost left intact
 ```
 Each one of the endpoints can be used to access/create/modify API features using HTTP methods: PUT (create), POST (replace), GET (read), DELETE (remove) in a classic REST-style way.
 
 ### /api
-GET: Used to access the API.
+GET: Used to access the API. Following the example above, a simple call would return an error:
+```
+5$ curl  http://localhost:8080/basil/s50nwb9679dd/api
+{"error":"Missing mandatory query parameters: entity\t\n"}
+```
+A correct call would be instead:
+```
+$ curl  http://localhost:8080/basil/s50nwb9679dd/api?entity="http://dbpedia.org/resource/Rome"
+----------------------------------------------------------------------------------------------------
+| Concept                                                                                   | Type |
+====================================================================================================
+| <http://dbpedia.org/resource/Rome>                                                        | "C"  |
+| <http://dbpedia.org/resource/Category:World_Heritage_Sites_in_Italy>                      | "C"  |
+| <http://dbpedia.org/resource/Category:Rome>                                               | "C"  |
+| <http://dbpedia.org/resource/Category:Populated_places_established_in_the_8th_century_BC> | "C"  |
+| <http://dbpedia.org/resource/Category:New_Testament_cities>                               | "C"  |
+[...]
+```
+Alternatives are:
+```
+$ curl  http://localhost:8080/basil/s50nwb9679dd/api.json?entity="http://dbpedia.org/resource/Rome"
+$ curl  http://localhost:8080/basil/s50nwb9679dd/api.xml?entity="http://dbpedia.org/resource/Rome"
+$ curl  http://localhost:8080/basil/s50nwb9679dd/api.csv?entity="http://dbpedia.org/resource/Rome"
+```
 
 ### /spec
-
+TODO
 ### /view
-
+TODO
 ### /docs
-
+TODO
 ### /api-docs
+Access to the Swagger API specification
+```
+$ curl http://localhost:8080/basil/s50nwb9679dd/api-spec
+```
