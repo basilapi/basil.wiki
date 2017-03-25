@@ -1,9 +1,11 @@
-BASIL follows the REST approach.
-Here is an description of the commands you can perform (examples are taken from http://basil.kmi.open.ac.uk).
+BASIL is a system based on a Web API for creating and managing a stack of Web APIs on top SPARQL endpoints.
+On its own, BASIL does not come with a graphic user interface (the project [Pesto](http://githhub.org/the-open-university/pesto) provides a GUI for BASIL).
+
+Here is an description of the commands you can perform with cURL (sometimes examples are taken from http://basil.kmi.open.ac.uk).
 
 ## LIST ## 
 ```
-curl http://basil.kmi.open.ac.uk/basil
+$ curl http://basil.kmi.open.ac.uk/basil
 ```
 Output:
 ```
@@ -17,7 +19,7 @@ Prepare a user specification as json file, as follows
 ``` 
 and call make the call to the related endpoint:
 ```
-curl -v -X POST http://localhost:8080/basil/users -d @user.json --header "Content-Type: application/json" 
+$ curl -v -X POST http://localhost:8080/basil/users -d @user.json --header "Content-Type: application/json" 
 ```
 APIs created by the user can be accessed by:
 ```
@@ -78,7 +80,7 @@ Each one of the endpoints can be used to access/create/modify API features using
 ### /api
 GET: Used to access the API. Following the example above, a simple call would return an error:
 ```
-5$ curl  http://localhost:8080/basil/s50nwb9679dd/api
+$ curl  http://localhost:8080/basil/s50nwb9679dd/api
 {"error":"Missing mandatory query parameters: entity\t\n"}
 ```
 A correct call would be instead:
@@ -100,7 +102,7 @@ $ curl  http://localhost:8080/basil/s50nwb9679dd/api.json?entity="http://dbpedia
 $ curl  http://localhost:8080/basil/s50nwb9679dd/api.xml?entity="http://dbpedia.org/resource/Rome"
 $ curl  http://localhost:8080/basil/s50nwb9679dd/api.csv?entity="http://dbpedia.org/resource/Rome"
 ```
-It is also possible to DELETE an API (and all its subresources):
+It is also possible to DELETE an API (and all its sub-resources):
 ```
 $ curl -v -u penelope:mypassword -X DELETE "http://localhost:8080/basil/s50nwb9679dd"
 ```
@@ -116,12 +118,57 @@ $ curl -v -u penelope:mypassword -X PUT "http://localhost:8080/basil/s50nwb9679d
 ```
 ### /view
 See and manage [Views](Views).
-TODO
-### /docs
-See and manage basic documentation.
-TODO
-### /api-docs
-Access to the Swagger API specification
+
+#### Create a view
+For instance, the following Mustache view can be used to format the lists of concepts obtained from DBPedia in the previous examples.
+The template would look as follows:
 ```
-$ curl http://localhost:8080/basil/s50nwb9679dd/api-spec
+<ul>
+{{#items}}
+   <li><a href="{{Concept}}">{{Concept}}</a> (<small>{{Type}}</small>)</li>
+{{/items}}
+</ul>
+```
+Assuming the template to be in file **list.tmpl**, the command would look as follows:
+```
+$ curl -u penelope:mypassword -X PUT "http://localhost:8080/basil/s50nwb9679dd/view/list?type=text/html" -H "Content-type: template/mustache" -T list.tmpl
+```
+The **type** parameters tells the BASIL view engine what is supposed to be the output format of the view, while the Content-Type header how to process the template.
+You can update a view in the same way.
+
+To call the API using the view to process the output, use the view name as extension of the *api* resource, as follows:
+```
+$ curl http://localhost:8080/basil/s50nwb9679dd/api.list?entity=http://dbpedia.org/resource/Rome
+<ul>
+   <li><a href="http://dbpedia.org/resource/Rome">http://dbpedia.org/resource/Rome</a> (<small>C</small>)</li>
+   <li><a href="http://dbpedia.org/resource/Category:World_Heritage_Sites_in_Italy">http://dbpedia.org/resource/Category:World_Heritage_Sites_in_Italy</a> (<small>C</small>)</li>
+   <li><a href="http://dbpedia.org/resource/Category:Rome">http://dbpedia.org/resource/Category:Rome</a> (<small>C</small>)</li>
+[...]
+```
+#### List the views
+This is as easy as:
+```
+$ curl http://localhost:8080/basil/s50nwb9679dd/view
+[{"id":"list","extension":"list","content-type":"template/mustache","type":"text/html","template":"<ul>\n{{#items}}\n   <li><a href=\"{{Concept}}\">{{Concept}}</a> (<small>{{Type}}</small>)</li>\n{{/items}}\n</ul>\n"}]
+```
+#### Delete
+Use the DELETE method to remove a view:
+```
+curl -u penelope:mypassword -X DELETE http://localhost:8080/basil/s50nwb9679dd/view/list
+{"message":"View deleted: http://localhost:8080/basil/s50nwb9679dd/view/name","location":"http://localhost:8080/basil/s50nwb9679dd/view/name"}
+```
+### /docs
+See and manage basic documentation for your API, namely a label and a description.
+For example:
+```
+$ echo "This API lists the concepts associated with a given DBPedia entity" >doc.txt
+$  curl -u penelope:mypassword -X PUT http://localhost:8080/basil/s50nwb9679dd/docs -H "X-Basil-Name: Concepts of entity" -T doc.txt
+{"message":"Created: http://localhost:8080/basil/s50nwb9679dd/docs","location":"http://localhost:8080/basil/s50nwb9679dd/docs"}
+```
+
+### /api-docs
+Access to the Swagger API specification. By invoking the URL via command line the JSON specification is returned.
+Using a Web Browser the HTML GUI is returned instead.
+```
+$ curl http://localhost:8080/basil/s50nwb9679dd/api-docs
 ```
