@@ -1,6 +1,8 @@
-BASIL provides as a CRUD API over HTTP. To create a new API, users define a SPARQL query. For instance, the following query was modelled for http://data.open.ac.uk/sparql to support a developer requesting to extract a list of open educational resources related to a given qualification. 
+BASIL exposes a CRUD API over HTTP.
+
+To create a new API, a user uploads a SPARQL query and indicates the related endpoint. For instance, the following query was modelled for http://data.open.ac.uk/sparql to support a developer requesting to extract a list of open educational resources related to a given qualification. 
 ```
-prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
   prefix podcast: <http://data.open.ac.uk/podcast/ontology/>
   prefix audioboo: <http://data.open.ac.uk/audioboo/ontology/>
   prefix yt: <http://data.open.ac.uk/youtube/ontology/>
