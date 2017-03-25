@@ -3,7 +3,7 @@ On its own, BASIL does not come with a graphic user interface (the project [Pest
 
 Here is an description of the commands you can perform with cURL (sometimes examples are taken from http://basil.kmi.open.ac.uk).
 
-## LIST ## 
+## List all the APIs ## 
 ```
 $ curl http://basil.kmi.open.ac.uk/basil
 ```
@@ -12,7 +12,7 @@ Output:
 [{"id":"1ievifouaafs6","modified":1480611898000,"name":"List of publications by the CORE team from ORO","createdBy":"mcancellieri","location":"http://basil.kmi.open.ac.uk/basil/1ievifouaafs6"},{"id":"sksbahd9ynoh","modified":1480607179000,"name":"List of publications by Enrico and Matteo from ORO","createdBy":"enridaga","location":"http://basil.kmi.open.ac.uk/basil/sksbahd9ynoh"}, ...]
 ```
 
-## CREATE USER ##
+## Create a user ##
 Prepare a user specification as json file, as follows
 ```
 {"username":"penelope","password":"mypassword","password2":"mypassword","email":"example@example.org"}
@@ -25,7 +25,7 @@ APIs created by the user can be accessed by:
 ```
 curl http://localhost:8080/basil/users/<username>/apis
 ```
-## CREATE API ##
+## Create an API ##
 Prepare a API specification as SPARQL query, as follows:
 ```
 $ echo "PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -47,7 +47,7 @@ Reply should be an HTTP 201 response with the following content:
 ```
 {"message":"Created","location":"http://localhost:8080/basil/s50nwb9679dd"}
 ```
-## API: Use and management ##
+## API: use and management ##
 All endpoints are listed in a set of X-Basil-* headers, listed on top of any response.
 The root of the api endpoint is by default redirected to the **/spec** endpoint:
 ```
