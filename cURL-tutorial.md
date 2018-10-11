@@ -172,3 +172,30 @@ Using a Web Browser the HTML GUI is returned instead.
 ```
 $ curl http://localhost:8080/basil/s50nwb9679dd/api-docs
 ```
+
+### /alias
+See and manage basic alias paths for your API. 
+For example:
+```
+$ echo "my-api-alias\
+another-alias" >alias.txt
+$  curl -u penelope:mypassword -X PUT http://localhost:8080/basil/s50nwb9679dd/alias -T alias.txt
+{"message":"Created: http://localhost:8080/basil/s50nwb9679dd/alias","location":"http://localhost:8080/basil/s50nwb9679dd/alias"}
+```
+You can now call any operation on the api using the alias:
+```
+$  curl -X GET http://localhost:8080/basil/my-api-alias/api  
+```
+
+To return the list of alias:
+```
+$ curl http://localhost:8080/basil/s50nwb9679dd/alias
+```
+or, obviously
+```
+$ curl http://localhost:8080/basil/my-api-alias/alias
+```
+To delete all alias (including the one used in the url):
+```
+$ curl -X DELETE http://localhost:8080/basil/my-api-alias/alias
+```
