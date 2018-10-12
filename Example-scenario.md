@@ -87,6 +87,7 @@ The query parameter endpoint defines the SPARQL endpoint and the request body co
  - /basil/x68shwt3Qw/spec → to get and update the stored query
  - /basil/x68shwt3Qw/explain → to inspect the query after variables substitution
  - /basil/x68shwt3Qw/view → to manage views
+ - /basil/x68shwt3Qw/alias → to manage alias
  - /basil/x68shwt3Qw/api-docs → to access the Swagger description
 
 BASIL makes available the Swagger documentation of the API as subresource of the API specification.
