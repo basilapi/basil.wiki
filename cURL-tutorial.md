@@ -1,5 +1,5 @@
 BASIL is a system based on a Web API for creating and managing a stack of Web APIs on top SPARQL endpoints.
-On its own, BASIL does not come with a graphic user interface (the project [Pesto](http://githhub.org/the-open-university/pesto) provides a GUI for BASIL).
+On its own, BASIL does not come with a graphic user interface (the project [Pesto](http://githhub.org/basilapi/pesto) provides a GUI for BASIL).
 
 Here is an description of the commands you can perform with cURL (sometimes examples are taken from http://basil.kmi.open.ac.uk).
 
